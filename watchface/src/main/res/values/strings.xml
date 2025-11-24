@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Info -->
+    <string name="app_name">BlackHole Glow</string>
+    <string name="watchface_name">BlackHole Glow</string>
+    <string name="watchface_description">A stunning analog watch face with cosmic glow effects</string>
+
+    <!-- Configuration Options -->
+    <string name="config_color">Accent Color</string>
+    <string name="config_seconds">Show Seconds</string>
+    <string name="config_complications">Show Widgets</string>
+
+    <!-- Color Options -->
+    <string name="color_orange">Orange</string>
+    <string name="color_cyan">Cyan</string>
+    <string name="color_purple">Purple</string>
+    <string name="color_green">Green</string>
+    <string name="color_red">Red</string>
+
+    <!-- Complications -->
+    <string name="steps_complication">Steps</string>
+    <string name="heart_rate_complication">Heart Rate</string>
+    <string name="battery_complication">Battery</string>
+    <string name="weather_complication">Weather</string>
+</resources>

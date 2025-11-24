@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Background Circle -->
+    <path
+        android:fillColor="#0A0A0F"
+        android:pathData="M24,24m-23,0a23,23 0,1 1,46 0a23,23 0,1 1,-46 0" />
+
+    <!-- Outer Glow Ring -->
+    <path
+        android:strokeColor="#FF6B35"
+        android:strokeWidth="1.5"
+        android:fillColor="#00000000"
+        android:pathData="M24,24m-21,0a21,21 0,1 1,42 0a21,21 0,1 1,-42 0" />
+
+    <!-- Hour Markers -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M23,4L25,4L25,10L23,10Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M38,23L44,23L44,25L38,25Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M23,38L25,38L25,44L23,44Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M4,23L10,23L10,25L4,25Z" />
+
+    <!-- Hour Hand -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M23,14L25,14L25,24L23,24Z" />
+
+    <!-- Minute Hand -->
+    <path
+        android:fillColor="#CCCCCC"
+        android:pathData="M23.5,10L24.5,10L24.5,24L23.5,24Z" />
+
+    <!-- Center Dot -->
+    <path
+        android:fillColor="#FF6B35"
+        android:pathData="M24,24m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0" />
+
+</vector>

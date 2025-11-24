@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Theme Colors -->
+    <color name="primary">#FF6B35</color>
+    <color name="primary_variant">#FF8C5A</color>
+    <color name="secondary">#00D9FF</color>
+
+    <!-- Background Colors -->
+    <color name="background_dark">#0A0A0F</color>
+    <color name="background_ambient">#000000</color>
+
+    <!-- Hand Colors -->
+    <color name="hand_hour">#FFFFFF</color>
+    <color name="hand_minute">#CCCCCC</color>
+    <color name="hand_second">#FF6B35</color>
+
+    <!-- Marker Colors -->
+    <color name="marker_primary">#FFFFFF</color>
+    <color name="marker_secondary">#666666</color>
+
+    <!-- Text Colors -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#888888</color>
+    <color name="text_ambient">#AAAAAA</color>
+
+    <!-- Glow Effect Colors -->
+    <color name="glow_orange">#33FF6B35</color>
+    <color name="glow_cyan">#3300D9FF</color>
+    <color name="glow_purple">#339D4EDD</color>
+
+    <!-- Complication Colors -->
+    <color name="complication_bg">#1A1A1A</color>
+    <color name="complication_text">#FFFFFF</color>
+</resources>

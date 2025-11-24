@@ -1,0 +1,630 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    BlackHoleGlow Watch Face
+    Watch Face Format (WFF) v2 - Compatible with Wear OS 4+
+
+    Target devices: Samsung Galaxy Watch 4/5/6/7, Pixel Watch, OnePlus Watch 3, etc.
+-->
+<WatchFace
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    width="450"
+    height="450">
+
+    <!-- ==================== METADATA ==================== -->
+    <Metadata
+        key="CLOCK_TYPE"
+        value="ANALOG" />
+
+    <Metadata
+        key="PREVIEW_TIME"
+        value="10:08:32" />
+
+    <!-- ==================== USER CONFIGURATIONS ==================== -->
+    <UserConfigurations>
+        <!-- Color Theme Selection -->
+        <ColorConfiguration
+            id="theme_color"
+            displayName="@string/config_color"
+            defaultValue="#FF6B35">
+            <ColorOption
+                id="orange"
+                displayName="@string/color_orange"
+                colors="#FF6B35" />
+            <ColorOption
+                id="cyan"
+                displayName="@string/color_cyan"
+                colors="#00D9FF" />
+            <ColorOption
+                id="purple"
+                displayName="@string/color_purple"
+                colors="#9D4EDD" />
+            <ColorOption
+                id="green"
+                displayName="@string/color_green"
+                colors="#00FF87" />
+            <ColorOption
+                id="red"
+                displayName="@string/color_red"
+                colors="#FF0055" />
+        </ColorConfiguration>
+
+        <!-- Show/Hide Seconds Hand -->
+        <BooleanConfiguration
+            id="show_seconds"
+            displayName="@string/config_seconds"
+            defaultValue="true" />
+
+        <!-- Show/Hide Complications -->
+        <BooleanConfiguration
+            id="show_complications"
+            displayName="@string/config_complications"
+            defaultValue="true" />
+    </UserConfigurations>
+
+    <!-- ==================== SCENE ==================== -->
+    <Scene>
+        <!-- Background - Deep Space Black with Glow -->
+        <Group name="background">
+            <!-- Base black circle -->
+            <PartDraw
+                x="0"
+                y="0"
+                width="450"
+                height="450">
+                <Ellipse
+                    x="0"
+                    y="0"
+                    width="450"
+                    height="450"
+                    centerX="225"
+                    centerY="225">
+                    <Fill color="#FF0A0A0F" />
+                </Ellipse>
+            </PartDraw>
+
+            <!-- Black Hole Center Glow Effect -->
+            <PartDraw
+                x="125"
+                y="125"
+                width="200"
+                height="200">
+                <Ellipse
+                    x="0"
+                    y="0"
+                    width="200"
+                    height="200"
+                    centerX="100"
+                    centerY="100">
+                    <Fill>
+                        <RadialGradient
+                            centerX="100"
+                            centerY="100"
+                            radius="100">
+                            <GradientStop
+                                offset="0"
+                                color="#00000000" />
+                            <GradientStop
+                                offset="0.5"
+                                color="#33[CONFIGURATION.theme_color]" />
+                            <GradientStop
+                                offset="1"
+                                color="#00000000" />
+                        </RadialGradient>
+                    </Fill>
+                </Ellipse>
+            </PartDraw>
+
+            <!-- Outer Ring Glow -->
+            <PartDraw
+                x="10"
+                y="10"
+                width="430"
+                height="430">
+                <Arc
+                    x="0"
+                    y="0"
+                    width="430"
+                    height="430"
+                    startAngle="0"
+                    endAngle="360">
+                    <Stroke
+                        color="#44[CONFIGURATION.theme_color]"
+                        thickness="3" />
+                </Arc>
+            </PartDraw>
+        </Group>
+
+        <!-- ==================== HOUR MARKERS ==================== -->
+        <Group name="hour_markers">
+            <!-- 12 Hour Markers -->
+            <PartDraw
+                x="220"
+                y="25"
+                width="10"
+                height="30"
+                pivotX="225"
+                pivotY="225">
+                <RoundRectangle
+                    x="0"
+                    y="0"
+                    width="10"
+                    height="30"
+                    cornerRadius="5">
+                    <Fill color="@color/marker_primary" />
+                </RoundRectangle>
+            </PartDraw>
+
+            <!-- 3 o'clock -->
+            <PartDraw
+                x="220"
+                y="25"
+                width="10"
+                height="30"
+                pivotX="225"
+                pivotY="225"
+                angle="90">
+                <RoundRectangle
+                    x="0"
+                    y="0"
+                    width="10"
+                    height="30"
+                    cornerRadius="5">
+                    <Fill color="@color/marker_primary" />
+                </RoundRectangle>
+            </PartDraw>
+
+            <!-- 6 o'clock -->
+            <PartDraw
+                x="220"
+                y="25"
+                width="10"
+                height="30"
+                pivotX="225"
+                pivotY="225"
+                angle="180">
+                <RoundRectangle
+                    x="0"
+                    y="0"
+                    width="10"
+                    height="30"
+                    cornerRadius="5">
+                    <Fill color="@color/marker_primary" />
+                </RoundRectangle>
+            </PartDraw>
+
+            <!-- 9 o'clock -->
+            <PartDraw
+                x="220"
+                y="25"
+                width="10"
+                height="30"
+                pivotX="225"
+                pivotY="225"
+                angle="270">
+                <RoundRectangle
+                    x="0"
+                    y="0"
+                    width="10"
+                    height="30"
+                    cornerRadius="5">
+                    <Fill color="@color/marker_primary" />
+                </RoundRectangle>
+            </PartDraw>
+
+            <!-- Minor tick marks (every 30 degrees) -->
+            <PartDraw
+                x="223"
+                y="30"
+                width="4"
+                height="15"
+                pivotX="225"
+                pivotY="225"
+                angle="30">
+                <RoundRectangle
+                    x="0"
+                    y="0"
+                    width="4"
+                    height="15"
+                    cornerRadius="2">
+                    <Fill color="@color/marker_secondary" />
+                </RoundRectangle>
+            </PartDraw>
+
+            <PartDraw
+                x="223"
+                y="30"
+                width="4"
+                height="15"
+                pivotX="225"
+                pivotY="225"
+                angle="60">
+                <RoundRectangle
+                    x="0"
+                    y="0"
+                    width="4"
+                    height="15"
+                    cornerRadius="2">
+                    <Fill color="@color/marker_secondary" />
+                </RoundRectangle>
+            </PartDraw>
+
+            <PartDraw
+                x="223"
+                y="30"
+                width="4"
+                height="15"
+                pivotX="225"
+                pivotY="225"
+                angle="120">
+                <RoundRectangle
+                    x="0"
+                    y="0"
+                    width="4"
+                    height="15"
+                    cornerRadius="2">
+                    <Fill color="@color/marker_secondary" />
+                </RoundRectangle>
+            </PartDraw>
+
+            <PartDraw
+                x="223"
+                y="30"
+                width="4"
+                height="15"
+                pivotX="225"
+                pivotY="225"
+                angle="150">
+                <RoundRectangle
+                    x="0"
+                    y="0"
+                    width="4"
+                    height="15"
+                    cornerRadius="2">
+                    <Fill color="@color/marker_secondary" />
+                </RoundRectangle>
+            </PartDraw>
+
+            <PartDraw
+                x="223"
+                y="30"
+                width="4"
+                height="15"
+                pivotX="225"
+                pivotY="225"
+                angle="210">
+                <RoundRectangle
+                    x="0"
+                    y="0"
+                    width="4"
+                    height="15"
+                    cornerRadius="2">
+                    <Fill color="@color/marker_secondary" />
+                </RoundRectangle>
+            </PartDraw>
+
+            <PartDraw
+                x="223"
+                y="30"
+                width="4"
+                height="15"
+                pivotX="225"
+                pivotY="225"
+                angle="240">
+                <RoundRectangle
+                    x="0"
+                    y="0"
+                    width="4"
+                    height="15"
+                    cornerRadius="2">
+                    <Fill color="@color/marker_secondary" />
+                </RoundRectangle>
+            </PartDraw>
+
+            <PartDraw
+                x="223"
+                y="30"
+                width="4"
+                height="15"
+                pivotX="225"
+                pivotY="225"
+                angle="300">
+                <RoundRectangle
+                    x="0"
+                    y="0"
+                    width="4"
+                    height="15"
+                    cornerRadius="2">
+                    <Fill color="@color/marker_secondary" />
+                </RoundRectangle>
+            </PartDraw>
+
+            <PartDraw
+                x="223"
+                y="30"
+                width="4"
+                height="15"
+                pivotX="225"
+                pivotY="225"
+                angle="330">
+                <RoundRectangle
+                    x="0"
+                    y="0"
+                    width="4"
+                    height="15"
+                    cornerRadius="2">
+                    <Fill color="@color/marker_secondary" />
+                </RoundRectangle>
+            </PartDraw>
+        </Group>
+
+        <!-- ==================== DIGITAL TIME (Center) ==================== -->
+        <Group name="digital_time">
+            <PartText
+                x="225"
+                y="300"
+                width="200"
+                height="40"
+                pivotX="225"
+                pivotY="320">
+                <Text
+                    align="CENTER">
+                    <Font
+                        family="SYNC_TO_DEVICE"
+                        size="28"
+                        weight="BOLD"
+                        color="@color/text_primary">
+                        <Template>%02d:%02d
+                            <Parameter expression="[HOUR_0_11_Z]" />
+                            <Parameter expression="[MINUTE]" />
+                        </Template>
+                    </Font>
+                </Text>
+            </PartText>
+
+            <!-- Date Display -->
+            <PartText
+                x="225"
+                y="340"
+                width="200"
+                height="30"
+                pivotX="225"
+                pivotY="355">
+                <Text
+                    align="CENTER">
+                    <Font
+                        family="SYNC_TO_DEVICE"
+                        size="16"
+                        weight="NORMAL"
+                        color="@color/text_secondary">
+                        <Template>%s %d
+                            <Parameter expression="[DAY_OF_WEEK_S]" />
+                            <Parameter expression="[DAY_OF_MONTH]" />
+                        </Template>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
+
+        <!-- ==================== HOUR HAND ==================== -->
+        <AnalogClock>
+            <HourHand
+                x="220"
+                y="110"
+                width="10"
+                height="130"
+                pivotX="225"
+                pivotY="225">
+                <RoundRectangle
+                    x="0"
+                    y="0"
+                    width="10"
+                    height="130"
+                    cornerRadius="5">
+                    <Fill color="@color/hand_hour" />
+                </RoundRectangle>
+            </HourHand>
+
+            <!-- ==================== MINUTE HAND ==================== -->
+            <MinuteHand
+                x="222"
+                y="70"
+                width="6"
+                height="170"
+                pivotX="225"
+                pivotY="225">
+                <RoundRectangle
+                    x="0"
+                    y="0"
+                    width="6"
+                    height="170"
+                    cornerRadius="3">
+                    <Fill color="@color/hand_minute" />
+                </RoundRectangle>
+            </MinuteHand>
+
+            <!-- ==================== SECOND HAND (Conditional) ==================== -->
+            <SecondHand
+                x="224"
+                y="50"
+                width="2"
+                height="190"
+                pivotX="225"
+                pivotY="225">
+                <Condition>
+                    <Expressions>
+                        <Expression name="showSeconds">[CONFIGURATION.show_seconds]</Expression>
+                    </Expressions>
+                    <Compare expression="showSeconds">
+                        <Equal value="true">
+                            <RoundRectangle
+                                x="0"
+                                y="0"
+                                width="2"
+                                height="190"
+                                cornerRadius="1">
+                                <Fill color="[CONFIGURATION.theme_color]" />
+                            </RoundRectangle>
+                        </Equal>
+                    </Compare>
+                </Condition>
+            </SecondHand>
+        </AnalogClock>
+
+        <!-- ==================== CENTER DOT ==================== -->
+        <PartDraw
+            x="215"
+            y="215"
+            width="20"
+            height="20">
+            <Ellipse
+                x="0"
+                y="0"
+                width="20"
+                height="20"
+                centerX="10"
+                centerY="10">
+                <Fill color="[CONFIGURATION.theme_color]" />
+            </Ellipse>
+        </PartDraw>
+
+        <!-- Inner dot -->
+        <PartDraw
+            x="221"
+            y="221"
+            width="8"
+            height="8">
+            <Ellipse
+                x="0"
+                y="0"
+                width="8"
+                height="8"
+                centerX="4"
+                centerY="4">
+                <Fill color="#FF0A0A0F" />
+            </Ellipse>
+        </PartDraw>
+
+        <!-- ==================== COMPLICATIONS SLOTS ==================== -->
+        <Group name="complications">
+            <Condition>
+                <Expressions>
+                    <Expression name="showComp">[CONFIGURATION.show_complications]</Expression>
+                </Expressions>
+                <Compare expression="showComp">
+                    <Equal value="true">
+                        <!-- Top Complication (Steps/Heart Rate) -->
+                        <ComplicationSlot
+                            x="175"
+                            y="100"
+                            width="100"
+                            height="50"
+                            slotId="1"
+                            supportedTypes="SHORT_TEXT,RANGED_VALUE,ICON" />
+
+                        <!-- Bottom Left (Battery) -->
+                        <ComplicationSlot
+                            x="80"
+                            y="200"
+                            width="70"
+                            height="50"
+                            slotId="2"
+                            supportedTypes="SHORT_TEXT,RANGED_VALUE,ICON" />
+
+                        <!-- Bottom Right (Weather) -->
+                        <ComplicationSlot
+                            x="300"
+                            y="200"
+                            width="70"
+                            height="50"
+                            slotId="3"
+                            supportedTypes="SHORT_TEXT,ICON" />
+                    </Equal>
+                </Compare>
+            </Condition>
+        </Group>
+
+    </Scene>
+
+    <!-- ==================== AMBIENT MODE (Always-On) ==================== -->
+    <Scene
+        name="ambient">
+        <!-- Simplified display for battery saving -->
+
+        <!-- Background -->
+        <PartDraw
+            x="0"
+            y="0"
+            width="450"
+            height="450">
+            <Ellipse
+                x="0"
+                y="0"
+                width="450"
+                height="450"
+                centerX="225"
+                centerY="225">
+                <Fill color="#FF000000" />
+            </Ellipse>
+        </PartDraw>
+
+        <!-- Simple hour markers -->
+        <PartDraw
+            x="220"
+            y="25"
+            width="10"
+            height="20"
+            pivotX="225"
+            pivotY="225">
+            <Rectangle
+                x="0"
+                y="0"
+                width="10"
+                height="20">
+                <Fill color="#FF666666" />
+            </Rectangle>
+        </PartDraw>
+
+        <!-- Digital time in ambient -->
+        <PartText
+            x="225"
+            y="225"
+            width="200"
+            height="60"
+            pivotX="225"
+            pivotY="225">
+            <Text
+                align="CENTER">
+                <Font
+                    family="SYNC_TO_DEVICE"
+                    size="48"
+                    weight="THIN"
+                    color="#FFAAAAAA">
+                    <Template>%02d:%02d
+                        <Parameter expression="[HOUR_0_11_Z]" />
+                        <Parameter expression="[MINUTE]" />
+                    </Template>
+                </Font>
+            </Text>
+        </PartText>
+
+        <!-- Minimal outline -->
+        <PartDraw
+            x="20"
+            y="20"
+            width="410"
+            height="410">
+            <Arc
+                x="0"
+                y="0"
+                width="410"
+                height="410"
+                startAngle="0"
+                endAngle="360">
+                <Stroke
+                    color="#FF333333"
+                    thickness="1" />
+            </Arc>
+        </PartDraw>
+    </Scene>
+
+</WatchFace>

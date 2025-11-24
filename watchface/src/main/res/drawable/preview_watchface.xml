@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="384dp"
+    android:height="384dp"
+    android:viewportWidth="384"
+    android:viewportHeight="384">
+
+    <!-- Background -->
+    <path
+        android:fillColor="#0A0A0F"
+        android:pathData="M192,192m-192,0a192,192 0,1 1,384 0a192,192 0,1 1,-384 0" />
+
+    <!-- Outer Glow Ring -->
+    <path
+        android:strokeColor="#44FF6B35"
+        android:strokeWidth="3"
+        android:fillColor="#00000000"
+        android:pathData="M192,192m-180,0a180,180 0,1 1,360 0a180,180 0,1 1,-360 0" />
+
+    <!-- Center Glow Effect -->
+    <path
+        android:fillColor="#22FF6B35"
+        android:pathData="M192,192m-80,0a80,80 0,1 1,160 0a80,80 0,1 1,-160 0" />
+
+    <!-- 12 o'clock marker -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M187,20L197,20L197,50L187,50Z" />
+
+    <!-- 3 o'clock marker -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M334,187L364,187L364,197L334,197Z" />
+
+    <!-- 6 o'clock marker -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M187,334L197,334L197,364L187,364Z" />
+
+    <!-- 9 o'clock marker -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M20,187L50,187L50,197L20,197Z" />
+
+    <!-- Minor markers -->
+    <path
+        android:fillColor="#666666"
+        android:pathData="M190,35L194,35L194,50L190,50Z"
+        android:rotation="30"
+        android:pivotX="192"
+        android:pivotY="192" />
+
+    <!-- Hour Hand (pointing to ~10) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M187,90L197,90L197,192L187,192Z"
+        android:rotation="-60"
+        android:pivotX="192"
+        android:pivotY="192" />
+
+    <!-- Minute Hand (pointing to ~8) -->
+    <path
+        android:fillColor="#CCCCCC"
+        android:pathData="M189,60L195,60L195,192L189,192Z"
+        android:rotation="48"
+        android:pivotX="192"
+        android:pivotY="192" />
+
+    <!-- Second Hand -->
+    <path
+        android:fillColor="#FF6B35"
+        android:pathData="M191,40L193,40L193,192L191,192Z"
+        android:rotation="192"
+        android:pivotX="192"
+        android:pivotY="192" />
+
+    <!-- Center Dot Outer -->
+    <path
+        android:fillColor="#FF6B35"
+        android:pathData="M192,192m-12,0a12,12 0,1 1,24 0a12,12 0,1 1,-24 0" />
+
+    <!-- Center Dot Inner -->
+    <path
+        android:fillColor="#0A0A0F"
+        android:pathData="M192,192m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0" />
+
+    <!-- Digital Time -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M152,260L232,260L232,290L152,290Z"
+        android:fillAlpha="0" />
+
+</vector>

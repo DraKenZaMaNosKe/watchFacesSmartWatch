@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:docs.api.xiaomi.com)",
+      "WebFetch(domain:global.developer.mi.com)",
+      "WebFetch(domain:play.google.com)",
+      "Bash(dir /s /b D:orbixblackholeglow4watch 2)",
+      "Bash(nul)",
+      "WebFetch(domain:support.google.com)",
+      "Bash(git init:*)",
+      "Bash(git remote add:*)",
+      "Bash(git branch:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nInitial commit: BlackHole Glow Watch Face for Wear OS\n\nFeatures:\n- Watch Face Format (WFF) v2 XML-based design\n- 5 customizable accent colors\n- Analog clock with hour, minute, and optional second hand\n- Black hole glow effect\n- 3 complication slots\n- Ambient mode support\n- English and Spanish localization\n\nProject structure:\n- Gradle Kotlin DSL configuration\n- AndroidManifest for Wear OS\n- Vector drawable previews\n- StepsComplicationService example\n\nTarget: Wear OS 4+ (API 33+)\nCompatible: Galaxy Watch, Pixel Watch, OnePlus Watch, TicWatch\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
